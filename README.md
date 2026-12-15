@@ -1,40 +1,70 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="API Tools · 将外部生图请求拆成可接线的参数"></h1>
+# API Tools
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-为外部应用提供模型目录、输入输出图像和运行指标接口。工作流内的 SimpleGenImageInterface 将提示词、采样设置和可选的 Base64 图像拆成可直接接线的参数。
+## 简介
 
-## 使用示例
+将外部应用的生成请求拆成 ComfyUI 节点可直接使用的输入。
 
-![输入生图参数 → 接入编码后的原图 → 拆分图像与提示词 → 交给图生图流程](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 提供模型目录、图像与运行指标接口
+- 将提示词、尺寸和采样设置拆成独立端口
+- 从 Base64 输入取得原图和蒙版
+
+<details>
+<summary>常用参数的可选值</summary>
+
+- [Simple Gen Image Interface](#node-1) · `scheduler`  
+  `simple` · `sgm_uniform` · `karras` · `exponential` · `ddim_uniform` · `beta` · `normal` · `linear_quadratic` · `kl_optimal`
+
+</details>
+
+<a name="catalog"></a>
+
+[查看参数与接线图](#ports)
+
+## 示例
+
+<details>
+<summary>拆分图生图请求参数</summary>
+
+相关节点　[Simple Gen Image Interface](#node-1)
+
+![拆分图生图请求参数](docs-cn/art/workflow.svg)
+
+![Simple Gen Image Interface 接线图](docs-cn/art/node-001.svg)
+
+</details>
+
+## ComfyUI 工作流
+
+在画布上添加 [Simple Gen Image Interface](#node-1)。
+
+将外部请求中的提示词、采样参数和可选的 Base64 原图拆成独立输出。搭建图生图流程时，可将原图和提示词分别送入对应的编码器。
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.1.8**　·　**1** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-api-tools-offline@1.1.8 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **Simple Gen Image Interface**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `Simple Gen Image Interface`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+<a name="ports"></a>
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [Simple Gen Image Interface](#node-1) | `SimpleGenImageInterface` | 12 / 0 | `STRING` · `INT` · `FLOAT` … |
+## 参数与接线图
 
 <a name="node-1"></a>
 
-### Simple Gen Image Interface
+<details>
+<summary>Simple Gen Image Interface</summary>
 
 工作流标识 `SimpleGenImageInterface`　·　菜单 `extrapi`
 
@@ -68,13 +98,13 @@ comfy node install comfyui-api-tools-offline@1.1.8 --mode local --no-deps --exit
 | 输出 12 | `image` | `IMAGE` | 图像批次 |
 | 输出 13 | `mask` | `MASK` | 遮罩 |
 
-## 参考资料
+</details>
 
-[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
+---
+
+[打包说明](PACKAGING.md) · [许可协议](LICENSE)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
